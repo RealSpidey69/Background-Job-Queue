@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Relay · Jobs</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <b>▰ Relay</b> / Queue console <span id="health">Connecting</span>
+    </header>
+    <main>
+      <section>
+        <h1>Jobs</h1>
+        <button id="new">＋ New job</button>
+      </section>
+      <nav></nav>
+      <p role="alert" id="error"></p>
+      <article>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Job ID</th>
+                <th>Task</th>
+                <th>Priority</th>
+                <th>Attempts</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <footer>
+          <span id="range"></span><button id="prev">Previous</button
+          ><button id="next">Next</button>
+        </footer>
+      </article>
+      <p>
+        Lower numbers run first. Scheduled includes retries waiting for backoff.
+      </p>
+    </main>
+    <dialog id="detail">
+      <h2>Job details</h2>
+      <pre></pre>
+      <button>Close</button>
+    </dialog>
+    <dialog id="create">
+      <form>
+        <h2>New job</h2>
+        <label
+          >Task<select name="type">
+            <option>sha256</option>
+            <option>parse-json</option>
+            <option>sleep</option>
+          </select></label
+        >
+        <label
+          >Input · text, JSON, or sleep duration in ms<textarea
+            name="input"
+            maxlength="32000"
+            required
+          ></textarea>
+        </label>
+        <label
+          >Priority (1–100)<input
+            name="priority"
+            type="number"
+            min="1"
+            max="100"
+            required
+            value="50"
+        /></label>
+        <label
+          >Attempts<input
+            name="attempts"
+            type="number"
+            min="1"
+            max="10"
+            required
+            value="4"
+        /></label>
+        <label
+          >Schedule (local time, optional)<input
+            name="runAt"
+            type="datetime-local"
+            step="1"
+        /></label>
+        <p role="alert"></p>
+        <button type="button">Cancel</button>
+        <button type="submit">Enqueue</button>
+      </form>
+    </dialog>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+x-service: &service
+  build: .
+  restart: unless-stopped
+  environment:
+    REDIS_URL: redis://redis:6379
+    HOST: 0.0.0.0
+  depends_on:
+    redis:
+      condition: service_healthy
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes --appendfsync always --maxmemory-policy noeviction
+    volumes: ["data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+  api:
+    <<: *service
+    ports: ["127.0.0.1:3100:3000"]
+  worker:
+    <<: *service
+    command: node src/worker.js
+    stop_grace_period: 75s
+volumes:
+  data:
